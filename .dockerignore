@@ -1,0 +1,7 @@
+.env
+.env.*
+.alipay-sandbox*
+node_modules
+tests
+data
+.git

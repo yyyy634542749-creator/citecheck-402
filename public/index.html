@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CiteCheck 402 · 引文审校室</title><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script></head>
+<body><header><div class="brand">CiteCheck <b>402</b></div><span>研究编辑室　/　事实核查台</span></header><main>
+<section class="lead"><div><p class="eyebrow">CITATION REVIEW DESK</p><h1>引文有出处，<br>结论有边界。</h1><p>把文章拆成可核查的声明。逐条比对标识符、书目信息与正文证据，不用一个分数代替判断。</p></div><aside><span class="folio">校样 / 01</span><blockquote>“DOI 是真的，<br>就一定是这篇论文吗？”</blockquote><button id="sample">翻开完整样例报告 ↗</button><small>免费 · 三种裁决 · 无需支付</small></aside></section>
+<section id="reports" hidden><div class="bar"><h2>样例核查报告</h2><button class="quiet" id="export">下载 Markdown</button></div><p>固定教学样例，不是实时检索结果或付款凭据。</p><div id="reportList"></div></section>
+<section class="desk"><div class="bar"><h2>送审文稿</h2><span class="eyebrow">MANUSCRIPT INTAKE</span></div><label for="docs">从体验文稿开始，或粘贴自己的文章</label><select id="docs"><option value="">选择体验文稿…</option></select><label for="article">待审正文</label><textarea id="article" rows="6" maxlength="32000" placeholder="粘贴含引用、数字或事实主张的一段文字…"></textarea><button id="extract">免费拆解疑点 →</button><div id="choices"></div><div id="purchase" hidden><p id="selection"></p><button id="order">生成 402 预单（不扣款）</button></div></section>
+<section id="invoice" hidden><h2>核查预单</h2><p id="bill"></p><p>下载本条请求体，在受信任的买家环境运行。预检不扣费，付款需另行批准。</p><button id="download" class="quiet">下载本条请求 JSON</button><pre id="command"></pre><details><summary>开发者 A402 协议抓包面板</summary><pre id="debug"></pre></details></section>
+<p id="status" role="status" aria-live="polite"></p></main><footer>CiteCheck 402　/　按条付费的证据核查　·　不访问文章内的链接</footer></body></html>

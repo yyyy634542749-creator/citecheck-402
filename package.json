@@ -1,0 +1,19 @@
+{
+  "name": "05-machinepay-citecheck-402",
+  "version": "1.0.0",
+  "description": "CiteCheck 402 · 按条核查事实与引用",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node bin/start.js",
+    "test": "node --test tests/app.test.js",
+    "mcp": "node mcp/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "alipay-sdk": "^4.14.0",
+    "express": "^5.3.0"
+  }
+}

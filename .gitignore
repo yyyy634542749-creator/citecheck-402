@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+.alipay-sandbox.json
+.alipay-sandbox.*
+node_modules/
+data/
