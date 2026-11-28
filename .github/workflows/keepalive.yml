@@ -1,0 +1,20 @@
+name: Keep Render Service Warm
+
+on:
+  schedule:
+    # Ping every 10 minutes so Render Free stays warm during PAYATHON judging
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping CiteCheck 402 spec endpoint
+        run: |
+          code=$(curl -sS -o /tmp/spec.json -w "%{http_code}" --max-time 60 "https://citecheck-402.onrender.com/api/v1/spec")
+          echo "HTTP_STATUS=$code"
+          cat /tmp/spec.json
+          echo ""
+          test "$code" -eq 200
