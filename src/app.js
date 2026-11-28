@@ -49,7 +49,8 @@ function createApp(options = {}) {
     if (!config.ready) throw fault(503,'PAYMENT_UNAVAILABLE');
     if (Object.keys(req.query).some(key => !['claim_id','intent_id'].includes(key))) throw fault(400,'UNSUPPORTED_QUERY');
     const input = req.method === 'GET' ? req.query : req.body;
-    const claim = input?.claim_text !== undefined ? makeClaim(input) : claims.get(input?.claim_id);
+    const rawClaim = input?.claim_text !== undefined ? input : input?.text !== undefined ? {...input,claim_text:input.text} : null;
+    const claim = rawClaim ? makeClaim(rawClaim) : claims.get(input?.claim_id);
     if (!claim) throw fault(400,'CLAIM_REQUIRED');
     const intent = input.intent_id ?? null;
     if (intent !== null && (typeof intent !== 'string' || !/^[A-Za-z0-9_-]{16,128}$/.test(intent))) throw fault(400,'INVALID_INTENT');
